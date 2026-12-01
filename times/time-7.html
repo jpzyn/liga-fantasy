@@ -1,0 +1,92 @@
+<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Magic Ganso · Liga Fantasy</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0e1116;color:#e9edf2;font:15px/1.45 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:24px 16px}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.cartao{background:#161b22;border:1px solid #262d36;border-radius:16px;padding:22px}
+h1{font-size:26px;letter-spacing:-.3px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:1.2px;color:#f5a524;margin-bottom:14px}
+.sub{color:#8b949e;font-size:14px;margin-top:4px}
+.mut{color:#8b949e}
+.conf{padding:14px 0;border-top:1px solid #262d36}
+.conf:first-of-type{border-top:0;padding-top:0}
+.linha{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.time{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.time.dir{text-align:right}
+.venc{color:#3fb950}
+.placar{display:flex;flex-direction:column;align-items:center;background:#0e1116;border-radius:10px;padding:4px 14px;min-width:92px}
+.placar .num{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;line-height:1.15;white-space:nowrap}
+.placar .num .x{color:#8b949e;font-weight:400;font-size:16px;margin:0 6px}
+.placar .emp{font-size:11px;color:#f5a524;white-space:nowrap}
+.cats{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin-top:10px}
+.cat{text-align:center;font-size:11px;border-radius:6px;padding:4px 0;background:#21262d;color:#8b949e}
+.cat b{display:block;font-size:10px;letter-spacing:.4px}
+.cat.a{background:#123821;color:#7ee787}
+.cat.b{background:#3b1d1d;color:#ffa198}
+.cat.ap{outline:1px dashed #f5a524}
+.porque{font-size:13px;color:#adbac7;margin-top:8px}
+.premio{display:flex;gap:12px;padding:9px 0;border-top:1px solid #262d36}
+.premio:first-of-type{border-top:0}
+.emo{font-size:24px;line-height:1}
+.premio .t{font-weight:700}
+.premio .d{font-size:13px;color:#adbac7}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;text-align:left;vertical-align:middle;border-top:1px solid #262d36}
+th{color:#8b949e;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;border-top:0;white-space:nowrap}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.c,td.c{text-align:center}
+td small{display:block;color:#8b949e;font-size:12px}
+.up{color:#3fb950}.down{color:#f85149}.eq{color:#8b949e}
+.vazio{font-size:13px;color:#8b949e;background:#0e1116;border-radius:10px;padding:12px}
+.narr{white-space:pre-wrap;font-size:14px;color:#d0d7de}
+.legenda{font-size:12px;color:#8b949e;margin-top:10px}
+/* índice de sorte */
+.sorte summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 92px 120px 56px 18px;gap:8px;
+  align-items:center;padding:9px 4px;border-top:1px solid #262d36}
+.sorte summary::-webkit-details-marker{display:none}
+.sorte .cab{display:grid;grid-template-columns:1fr 92px 120px 56px 18px;gap:8px;padding:0 4px 6px;
+  color:#8b949e;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.sorte .r{text-align:center}.sorte .nn{text-align:right;font-variant-numeric:tabular-nums}
+.sorte .seta{color:#8b949e;transition:transform .15s}
+.sorte details[open] .seta{transform:rotate(90deg)}
+.sorte summary:hover{background:#1c222b}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.badge.V{background:#123821;color:#7ee787}.badge.D{background:#3b1d1d;color:#ffa198}.badge.E{background:#2d2a1a;color:#f5a524}
+.contra{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;padding:6px 4px 14px}
+.contra div{display:flex;justify-content:space-between;gap:8px;background:#0e1116;border-radius:8px;padding:6px 10px;font-size:13px}
+.contra .V{color:#7ee787}.contra .D{color:#ffa198}.contra .E{color:#f5a524}
+.contra .real{outline:1px solid #f5a524}
+/* navegação do site */
+.topo{max-width:760px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.topo .marca{font-weight:800;margin-right:auto;font-size:16px;color:#e9edf2;text-decoration:none}
+.topo a.item{color:#adbac7;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;background:#161b22;border:1px solid #262d36}
+.topo a.item:hover,.topo a.item.ativo{color:#0e1116;background:#f5a524;border-color:#f5a524}
+a{color:#58a6ff}
+.semnav{display:flex;justify-content:space-between;font-size:14px}
+/* prévia */
+.prev{padding:14px 0;border-top:1px solid #262d36}
+.prev:first-of-type{border-top:0;padding-top:0}
+.prev .info{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;font-size:12px;color:#8b949e;margin-top:4px}
+.prev .info span:last-child{text-align:right}
+.fav{font-size:13px;color:#adbac7;margin-top:8px}
+.cat.fa{background:#12263b;color:#79c0ff}.cat.fb{background:#2b1f33;color:#d2a8ff}
+/* gráficos */
+:root{--serie:#338ced;--grade:#262d36}
+.barra{display:grid;grid-template-columns:120px 1fr 64px;gap:10px;align-items:center;padding:5px 0;font-size:13px}
+.barra .trilho{height:10px;background:#0e1116;border-radius:4px;overflow:hidden}
+.barra .enche{height:100%;background:var(--serie);border-radius:0 4px 4px 0}
+.barra .v{text-align:right;font-variant-numeric:tabular-nums}
+svg.spark{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;background:#0e1116;border:1px solid #262d36;border-radius:999px;padding:3px 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tabela-rolagem{overflow-x:auto}
+.mini{font-size:12px}
+@media (max-width:560px){
+  .grid2{grid-template-columns:1fr}
+  .barra{grid-template-columns:96px 1fr 52px}
+  .sorte summary,.sorte .cab{grid-template-columns:1fr 70px 96px 18px}
+  .sorte .gp{display:none}
+  .cat{font-size:10px}
+  .time{white-space:normal;overflow:visible}
+}
+</style></head><body><nav class='topo'><a class='marca' href='../index.html'>🏀 Liga Fantasy</a><a class='item' href='../index.html'>Semana</a><a class='item' href='../previa.html'>Prévia</a><a class='item' href='../temporada.html'>Temporada</a><a class='item ativo' href='../times.html'>Times</a><a class='item' href='../semanas.html'>Arquivo</a></nav><main><section class='cartao'><h1>Magic Ganso</h1><p class='sub'>9º na classificação · 6º no power ranking · campanha 2-4-0 · categorias 23-29-2</p><div style='height:12px'></div><div class='chips'><span class='chip'>🎯 40% de chance de playoff</span><span class='chip'>🥇 2% de terminar em 1º</span></div></section><div class='grid2'><section class='cartao'><h2>💪 Forças e fraquezas</h2><div class='barra' title='FG%: posição média 8.3 entre 12 times'><span>FG%</span><span class='trilho'><span class='enche' style='display:block;width:39.2%'></span></span><span class='v'>8,3º</span></div><div class='barra' title='FT%: posição média 5.3 entre 12 times'><span>FT%</span><span class='trilho'><span class='enche' style='display:block;width:64.2%'></span></span><span class='v'>5,3º</span></div><div class='barra' title='3PTM: posição média 4.8 entre 12 times'><span>3PTM</span><span class='trilho'><span class='enche' style='display:block;width:68.3%'></span></span><span class='v'>4,8º</span></div><div class='barra' title='PTS: posição média 3.7 entre 12 times'><span>PTS</span><span class='trilho'><span class='enche' style='display:block;width:77.5%'></span></span><span class='v'>3,7º</span></div><div class='barra' title='REB: posição média 8.3 entre 12 times'><span>REB</span><span class='trilho'><span class='enche' style='display:block;width:39.2%'></span></span><span class='v'>8,3º</span></div><div class='barra' title='AST: posição média 9.8 entre 12 times'><span>AST</span><span class='trilho'><span class='enche' style='display:block;width:26.7%'></span></span><span class='v'>9,8º</span></div><div class='barra' title='ST: posição média 7.7 entre 12 times'><span>ST</span><span class='trilho'><span class='enche' style='display:block;width:44.2%'></span></span><span class='v'>7,7º</span></div><div class='barra' title='BLK: posição média 2.5 entre 12 times'><span>BLK</span><span class='trilho'><span class='enche' style='display:block;width:87.5%'></span></span><span class='v'>2,5º</span></div><div class='barra' title='TO: posição média 6.2 entre 12 times'><span>TO</span><span class='trilho'><span class='enche' style='display:block;width:56.7%'></span></span><span class='v'>6,2º</span></div><p class='legenda'>Posição média do time em cada categoria, semana a semana (barra maior = melhor).</p></section><section class='cartao'><h2>🏅 Prêmios conquistados</h2><div class='premio'><div class='emo'>🌧️</div><div><div class='t'>Azarado da semana × 1</div><div class='d'>semana(s) 2</div></div></div><div class='premio'><div class='emo'>🔥</div><div><div class='t'>Jogador da semana × 1</div><div class='d'>semana(s) 6</div></div></div></section></div><section class='cartao'><h2>🗓️ Semana a semana</h2><div class='tabela-rolagem'><table><tr><th>Sem.</th><th>Adversário</th><th class='c'>Placar</th><th class='c'>Result.</th><th class='n'>Contra todos</th></tr><tr><td><a href='../semanas/semana-01.html'>1</a></td><td><a href='time-10.html'>Leões de Houston</a></td><td class='c'>2 × 6 <span class=mut>(1E)</span></td><td class='c'><span class='badge D'>perdeu</span></td><td class='n'>1V · 10D</td></tr><tr><td><a href='../semanas/semana-02.html'>2</a></td><td><a href='time-9.html'>Passa Vinte Ghosts</a></td><td class='c'>4 × 5</td><td class='c'><span class='badge D'>perdeu</span></td><td class='n'>9V · 2D</td></tr><tr><td><a href='../semanas/semana-03.html'>3</a></td><td><a href='time-3.html'>Beziktas</a></td><td class='c'>3 × 5 <span class=mut>(1E)</span></td><td class='c'><span class='badge D'>perdeu</span></td><td class='n'>6V · 4D</td></tr><tr><td><a href='../semanas/semana-04.html'>4</a></td><td><a href='time-2.html'>Avaí Futebol e Basquete</a></td><td class='c'>3 × 6</td><td class='c'><span class='badge D'>perdeu</span></td><td class='n'>7V · 3D</td></tr><tr><td><a href='../semanas/semana-05.html'>5</a></td><td><a href='time-8.html'>Palhocity</a></td><td class='c'>5 × 4</td><td class='c'><span class='badge V'>venceu</span></td><td class='n'>9V · 2D</td></tr><tr><td><a href='../semanas/semana-06.html'>6</a></td><td><a href='time-5.html'>Hard Hat Dodos</a></td><td class='c'>6 × 3</td><td class='c'><span class='badge V'>venceu</span></td><td class='n'>6V · 5D</td></tr></table></div></section><section class='cartao'><h2>⚔️ Confronto direto</h2><div class='tabela-rolagem'><table><tr><th>Contra</th><th>Jogos reais</th><th class='n'>Se tivessem jogado toda semana</th></tr><tr><td><a href='time-1.html'>Al-Guto</a></td><td class='mini'><span class='mut'>—</span></td><td class='n'>4V · 2D</td></tr><tr><td><a href='time-2.html'>Avaí Futebol e Basquete</a></td><td class='mini'>sem. 4: 3 × 6</td><td class='n'>3V · 2D · 1E</td></tr><tr><td><a href='time-3.html'>Beziktas</a></td><td class='mini'>sem. 3: 3 × 5</td><td class='n'>3V · 3D</td></tr><tr><td><a href='time-11.html'>Edu&#x27;s Ball</a></td><td class='mini'><span class='mut'>—</span></td><td class='n'>5V · 1D</td></tr><tr><td><a href='time-4.html'>Floripa Raccoons</a></td><td class='mini'><span class='mut'>—</span></td><td class='n'>2V · 4D</td></tr><tr><td><a href='time-5.html'>Hard Hat Dodos</a></td><td class='mini'>sem. 6: 6 × 3</td><td class='n'>6V · 0D</td></tr><tr><td><a href='time-10.html'>Leões de Houston</a></td><td class='mini'>sem. 1: 2 × 6</td><td class='n'>3V · 3D</td></tr><tr><td><a href='time-6.html'>Londrina Sharks</a></td><td class='mini'><span class='mut'>—</span></td><td class='n'>1V · 4D · 1E</td></tr><tr><td><a href='time-12.html'>Lukas Gordic</a></td><td class='mini'><span class='mut'>—</span></td><td class='n'>5V · 1D</td></tr><tr><td><a href='time-8.html'>Palhocity</a></td><td class='mini'>sem. 5: 5 × 4</td><td class='n'>5V · 1D</td></tr><tr><td><a href='time-9.html'>Passa Vinte Ghosts</a></td><td class='mini'>sem. 2: 4 × 5</td><td class='n'>1V · 5D</td></tr></table></div></section><section class='cartao'><h2>⭐ Destaques do elenco na temporada</h2><table><tr><th>Jogador</th><th class='n'>Jogos</th><th class='n'>Valor</th></tr><tr><td>Victor Wembanyama <span class='mut'>SAS</span></td><td class='n'>4</td><td class='n'>+11.6</td></tr><tr><td>Devin Booker <span class='mut'>PHX</span></td><td class='n'>4</td><td class='n'>+5.7</td></tr><tr><td>Coby White <span class='mut'>CHA</span></td><td class='n'>3</td><td class='n'>+5.7</td></tr><tr><td>Jordan Goodwin <span class='mut'>PHX</span></td><td class='n'>4</td><td class='n'>+2.1</td></tr><tr><td>Darius Garland <span class='mut'>LAC</span></td><td class='n'>4</td><td class='n'>+1.4</td></tr><tr><td>Tari Eason <span class='mut'>HOU</span></td><td class='n'>3</td><td class='n'>+1.4</td></tr><tr><td>Brandin Podziemski <span class='mut'>GSW</span></td><td class='n'>3</td><td class='n'>+0.7</td></tr><tr><td>Paul George <span class='mut'>BOS</span></td><td class='n'>3</td><td class='n'>-0.3</td></tr></table></section></main></body></html>

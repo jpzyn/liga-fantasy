@@ -57,6 +57,20 @@ td small{display:block;color:#8b949e;font-size:12px}
 .contra .real{outline:1px solid #f5a524}
 .mbar{display:inline-block;vertical-align:middle;width:80px;height:8px;background:#0e1116;border-radius:4px;overflow:hidden;margin-right:8px}
 .mbar span{display:block;height:100%;background:#338ced;border-radius:0 4px 4px 0}
+/* abas internas */
+.aba{display:contents}
+.abas{display:none}
+.com-abas .abas{display:flex;position:sticky;top:0;z-index:5;gap:6px;overflow-x:auto;padding:10px 2px;margin:-10px 0 -6px;
+  background:#0e1116;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.abas::-webkit-scrollbar{display:none}
+.abas button{flex:0 0 auto;font:inherit;font-size:14px;color:#adbac7;background:#161b22;border:1px solid #262d36;
+  border-radius:999px;padding:7px 14px;cursor:pointer}
+.abas button[aria-selected=true]{background:#f5a524;color:#0e1116;border-color:#f5a524;font-weight:700}
+.com-abas .aba:not(.ativa){display:none}
+.com-abas .grid2:not(:has(.aba.ativa)){display:none}
+.cabeca-semana{display:none}
+.com-abas .cabeca-semana{display:block;padding:0 2px}
+.com-abas .titulo-semana{display:none}
 /* ranking por categoria */
 table.rkcat td.rk{padding:5px 2px;border-top:2px solid #161b22;line-height:1.15}
 table.rkcat td.rk b{display:block;font-size:13px}
@@ -64,7 +78,8 @@ table.rkcat td.rk small{display:block;font-size:10px;color:#adbac7}
 table.rkcat td.nome{white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 /* navegação do site */
 .topo{max-width:760px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.topo .marca{font-weight:800;margin-right:auto;font-size:16px;color:#e9edf2;text-decoration:none}
+.topo .marca{font-weight:800;margin-right:auto;font-size:16px;color:#e9edf2;text-decoration:none;white-space:nowrap}
+.topo .itens{display:flex;flex-wrap:wrap;gap:6px}
 .topo a.item{color:#adbac7;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;background:#161b22;border:1px solid #262d36}
 .topo a.item:hover,.topo a.item.ativo{color:#0e1116;background:#f5a524;border-color:#f5a524}
 a{color:#58a6ff}
@@ -89,6 +104,11 @@ svg.spark{display:block}
 .tabela-rolagem{overflow-x:auto}
 .mini{font-size:12px}
 @media (max-width:560px){
+  .topo{flex-direction:column;align-items:stretch;gap:8px}
+  .topo .itens{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;min-width:0;max-width:100%}
+  .topo .itens::-webkit-scrollbar{display:none}
+  .topo a.item{flex:0 0 auto}
+  .semnav{flex-direction:row}
   .grid2{grid-template-columns:1fr}
   .barra{grid-template-columns:96px 1fr 52px}
   .sorte summary,.sorte .cab{grid-template-columns:1fr 70px 96px 18px}
@@ -107,4 +127,4 @@ body:not([data-modelo=mat]) .mod-mat{display:none}
 .st{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .st.ok{background:#123821;color:#7ee787}.st.fora{background:#3b1d1d;color:#ffa198}
 @media (max-width:560px){.mbar{width:36px;margin-right:4px}}
-</style></head><body><nav class='topo'><a class='marca' href='index.html'>🏀 Liga Fantasy</a><a class='item' href='index.html'>Semana</a><a class='item' href='previa.html'>Prévia</a><a class='item' href='temporada.html'>Temporada</a><a class='item ativo' href='times.html'>Times</a><a class='item' href='troca.html'>Troca</a><a class='item' href='semanas.html'>Arquivo</a></nav><main><section class='cartao'><h2>👥 Times</h2><table><tr><th class='c'>#</th><th>Time</th><th class='n'>Campanha</th><th class='n'>Power</th></tr><tr><td class='c'>1</td><td><a href='times/time-1.html'>Al-Guto</a></td><td class='n'>6-1-0</td><td class='n'>2º</td></tr><tr><td class='c'>2</td><td><a href='times/time-6.html'>Londrina Sharks</a></td><td class='n'>6-1-0</td><td class='n'>1º</td></tr><tr><td class='c'>3</td><td><a href='times/time-9.html'>Passa Vinte Ghosts</a></td><td class='n'>6-1-0</td><td class='n'>3º</td></tr><tr><td class='c'>4</td><td><a href='times/time-4.html'>Floripa Raccoons</a></td><td class='n'>5-2-0</td><td class='n'>4º</td></tr><tr><td class='c'>5</td><td><a href='times/time-3.html'>Beziktas</a></td><td class='n'>4-3-0</td><td class='n'>6º</td></tr><tr><td class='c'>6</td><td><a href='times/time-10.html'>Pivôs de Houston</a></td><td class='n'>4-3-0</td><td class='n'>5º</td></tr><tr><td class='c'>7</td><td><a href='times/time-2.html'>Avaí Futebol e Basquete</a></td><td class='n'>3-4-0</td><td class='n'>9º</td></tr><tr><td class='c'>8</td><td><a href='times/time-12.html'>Lukas Gordic</a></td><td class='n'>2-4-1</td><td class='n'>8º</td></tr><tr><td class='c'>9</td><td><a href='times/time-7.html'>Magic Ganso</a></td><td class='n'>2-5-0</td><td class='n'>7º</td></tr><tr><td class='c'>10</td><td><a href='times/time-5.html'>Hard Hat Dodos</a></td><td class='n'>2-5-0</td><td class='n'>12º</td></tr><tr><td class='c'>11</td><td><a href='times/time-8.html'>Palhocity</a></td><td class='n'>1-6-0</td><td class='n'>10º</td></tr><tr><td class='c'>12</td><td><a href='times/time-11.html'>Edu&#x27;s Ball</a></td><td class='n'>0-6-1</td><td class='n'>11º</td></tr></table></section></main></body></html>
+</style></head><body><nav class='topo'><a class='marca' href='index.html'>🏀 Liga Fantasy</a><div class='itens'><a class='item' href='index.html'>Semana</a><a class='item' href='previa.html'>Prévia</a><a class='item' href='temporada.html'>Temporada</a><a class='item ativo' href='times.html'>Times</a><a class='item' href='troca.html'>Troca</a><a class='item' href='semanas.html'>Arquivo</a></div></nav><main><section class='cartao'><h2>👥 Times</h2><table><tr><th class='c'>#</th><th>Time</th><th class='n'>Campanha</th><th class='n'>Power</th></tr><tr><td class='c'>1</td><td><a href='times/time-1.html'>Al-Guto</a></td><td class='n'>6-1-0</td><td class='n'>2º</td></tr><tr><td class='c'>2</td><td><a href='times/time-6.html'>Londrina Sharks</a></td><td class='n'>6-1-0</td><td class='n'>1º</td></tr><tr><td class='c'>3</td><td><a href='times/time-9.html'>Passa Vinte Ghosts</a></td><td class='n'>6-1-0</td><td class='n'>3º</td></tr><tr><td class='c'>4</td><td><a href='times/time-4.html'>Floripa Raccoons</a></td><td class='n'>5-2-0</td><td class='n'>4º</td></tr><tr><td class='c'>5</td><td><a href='times/time-3.html'>Beziktas</a></td><td class='n'>4-3-0</td><td class='n'>6º</td></tr><tr><td class='c'>6</td><td><a href='times/time-10.html'>Pivôs de Houston</a></td><td class='n'>4-3-0</td><td class='n'>5º</td></tr><tr><td class='c'>7</td><td><a href='times/time-2.html'>Avaí Futebol e Basquete</a></td><td class='n'>3-4-0</td><td class='n'>9º</td></tr><tr><td class='c'>8</td><td><a href='times/time-12.html'>Lukas Gordic</a></td><td class='n'>2-4-1</td><td class='n'>8º</td></tr><tr><td class='c'>9</td><td><a href='times/time-7.html'>Magic Ganso</a></td><td class='n'>2-5-0</td><td class='n'>7º</td></tr><tr><td class='c'>10</td><td><a href='times/time-5.html'>Hard Hat Dodos</a></td><td class='n'>2-5-0</td><td class='n'>12º</td></tr><tr><td class='c'>11</td><td><a href='times/time-8.html'>Palhocity</a></td><td class='n'>1-6-0</td><td class='n'>10º</td></tr><tr><td class='c'>12</td><td><a href='times/time-11.html'>Edu&#x27;s Ball</a></td><td class='n'>0-6-1</td><td class='n'>11º</td></tr></table></section></main></body></html>

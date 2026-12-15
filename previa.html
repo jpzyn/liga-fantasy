@@ -1,130 +1,164 @@
-<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Prévia · Liga Fantasy</title><style>
+<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Prévia · Liga Fantasy</title><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap' rel='stylesheet'><style>
+:root{--fundo:#0b0d12;--cartao:#141821;--cartao2:#1a1f2a;--linha:#222836;--texto:#eef1f6;--sec:#9aa3b2;--fraco:#6b7487;
+  --laranja:#ff5a1f;--rosa:#ff2d55;--ambar:#ffb020;--aco:#4a7bd0;--verde:#3ddc84;--vermelho:#ff5c5c;
+  --serie:#ff5a1f;--grade:#222836;--titulo:'Oswald','Arial Narrow',Impact,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0e1116;color:#e9edf2;font:15px/1.45 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:24px 16px}
-main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
-.cartao{background:#161b22;border:1px solid #262d36;border-radius:16px;padding:22px}
-h1{font-size:26px;letter-spacing:-.3px}
-h2{font-size:15px;text-transform:uppercase;letter-spacing:1.2px;color:#f5a524;margin-bottom:14px}
-.sub{color:#8b949e;font-size:14px;margin-top:4px}
-.mut{color:#8b949e}
-.conf{padding:14px 0;border-top:1px solid #262d36}
+body{background:var(--fundo);color:var(--texto);font:15px/1.45 Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:0 0 40px}
+main{max-width:760px;margin:0 auto;padding:20px 16px 0;display:flex;flex-direction:column;gap:18px}
+a{color:var(--ambar)}
+h1{font-family:var(--titulo);font-weight:700;font-size:44px;line-height:1;text-transform:uppercase;letter-spacing:.5px}
+h2{font-family:var(--titulo);font-weight:600;font-size:18px;text-transform:uppercase;letter-spacing:1px;color:var(--texto);margin-bottom:14px}
+.sub{color:var(--sec);font-size:13px;margin-top:6px}
+.mut{color:var(--sec)}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-top:3px solid var(--laranja);border-radius:6px;padding:20px}
+/* placares */
+.conf{padding:14px 0;border-top:1px solid var(--linha)}
 .conf:first-of-type{border-top:0;padding-top:0}
 .linha{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
-.time{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.time{font-family:var(--titulo);font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.3px;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .time.dir{text-align:right}
-.venc{color:#3fb950}
-.placar{display:flex;flex-direction:column;align-items:center;background:#0e1116;border-radius:10px;padding:4px 14px;min-width:92px}
-.placar .num{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;line-height:1.15;white-space:nowrap}
-.placar .num .x{color:#8b949e;font-weight:400;font-size:16px;margin:0 6px}
-.placar .emp{font-size:11px;color:#f5a524;white-space:nowrap}
-.cats{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin-top:10px}
-.cat{text-align:center;font-size:11px;border-radius:6px;padding:4px 0;background:#21262d;color:#8b949e}
-.cat b{display:block;font-size:10px;letter-spacing:.4px}
-.cat.a{background:#123821;color:#7ee787}
-.cat.b{background:#3b1d1d;color:#ffa198}
-.cat.ap{outline:1px dashed #f5a524}
-.porque{font-size:13px;color:#adbac7;margin-top:8px}
-.premio{display:flex;gap:12px;padding:9px 0;border-top:1px solid #262d36}
-.premio:first-of-type{border-top:0}
-.emo{font-size:24px;line-height:1}
+.venc{color:var(--ambar)}
+.placar{display:flex;flex-direction:column;align-items:center;background:#000;border:1px solid #333a48;padding:4px 14px;min-width:96px}
+.placar .num{font-family:var(--titulo);font-weight:700;font-variant-numeric:tabular-nums;font-size:30px;line-height:1.1;white-space:nowrap}
+.placar .num .x{color:var(--laranja);font-weight:500;font-size:20px;margin:0 7px}
+.placar .emp{font-size:11px;color:var(--ambar);white-space:nowrap;text-transform:uppercase;letter-spacing:.5px}
+.cats{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;margin-top:12px}
+.cat{text-align:center;font-size:11px;padding:5px 0;background:#1a1f29;color:var(--fraco);line-height:1.3}
+.cat b{display:block;font-family:var(--titulo);font-weight:600;font-size:11px;letter-spacing:.4px;color:var(--sec)}
+.cat.a{background:var(--laranja);color:#fff}.cat.a b{color:#fff}
+.cat.b{background:var(--aco);color:#fff}.cat.b b{color:#fff}
+.cat.ap{outline:2px solid var(--ambar);outline-offset:-2px}
+.porque{font-size:13px;color:#b4bccb;margin-top:10px}
+.porque b{color:var(--texto)}
+/* prêmios */
+.premio{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--linha)}
+.premio:first-of-type{border-top:0;padding-top:0}
+.emo{font-size:26px;line-height:1}
 .premio .t{font-weight:700}
-.premio .d{font-size:13px;color:#adbac7}
+.premio .t{font-family:var(--titulo);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.6px;color:var(--laranja)}
+.premio .q{font-weight:700;font-size:15px;margin-top:1px}
+.premio .d{font-size:13px;color:var(--sec)}
+/* tabelas */
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:7px 6px;text-align:left;vertical-align:middle;border-top:1px solid #262d36}
-th{color:#8b949e;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;border-top:0;white-space:nowrap}
+th,td{padding:8px 6px;text-align:left;vertical-align:middle;border-top:1px solid var(--linha)}
+th{font-family:var(--titulo);color:var(--sec);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.8px;border-top:0;white-space:nowrap}
 th.n,td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 th.c,td.c{text-align:center}
-td small{display:block;color:#8b949e;font-size:12px}
-.up{color:#3fb950}.down{color:#f85149}.eq{color:#8b949e}
-.vazio{font-size:13px;color:#8b949e;background:#0e1116;border-radius:10px;padding:12px}
-.narr{white-space:pre-wrap;font-size:14px;color:#d0d7de}
-.legenda{font-size:12px;color:#8b949e;margin-top:10px}
+td small{display:block;color:var(--sec);font-size:12px}
+td a{color:var(--texto);text-decoration:none;border-bottom:1px solid #3a4152;white-space:nowrap}
+td a:hover{color:var(--ambar);border-color:var(--ambar)}
+.up{color:var(--verde)}.down{color:var(--vermelho)}.eq{color:var(--fraco)}
+.vazio{font-size:13px;color:var(--sec);background:#0f1218;border:1px dashed var(--linha);padding:12px}
+.narr{white-space:pre-wrap;font-size:15px;color:#d7dce6;line-height:1.6}
+.legenda{font-size:12px;color:var(--fraco);margin-top:12px}
 /* índice de sorte */
 .sorte summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 92px 120px 56px 18px;gap:8px;
-  align-items:center;padding:9px 4px;border-top:1px solid #262d36}
+  align-items:center;padding:10px 4px;border-top:1px solid var(--linha)}
 .sorte summary::-webkit-details-marker{display:none}
 .sorte .cab{display:grid;grid-template-columns:1fr 92px 120px 56px 18px;gap:8px;padding:0 4px 6px;
-  color:#8b949e;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+  font-family:var(--titulo);color:var(--sec);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.8px}
 .sorte .r{text-align:center}.sorte .nn{text-align:right;font-variant-numeric:tabular-nums}
-.sorte .seta{color:#8b949e;transition:transform .15s}
+.sorte .seta{color:var(--laranja);transition:transform .15s}
 .sorte details[open] .seta{transform:rotate(90deg)}
-.sorte summary:hover{background:#1c222b}
-.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
-.badge.V{background:#123821;color:#7ee787}.badge.D{background:#3b1d1d;color:#ffa198}.badge.E{background:#2d2a1a;color:#f5a524}
-.contra{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;padding:6px 4px 14px}
-.contra div{display:flex;justify-content:space-between;gap:8px;background:#0e1116;border-radius:8px;padding:6px 10px;font-size:13px}
-.contra .V{color:#7ee787}.contra .D{color:#ffa198}.contra .E{color:#f5a524}
-.contra .real{outline:1px solid #f5a524}
-.mbar{display:inline-block;vertical-align:middle;width:80px;height:8px;background:#0e1116;border-radius:4px;overflow:hidden;margin-right:8px}
-.mbar span{display:block;height:100%;background:#338ced;border-radius:0 4px 4px 0}
+.sorte summary:hover{background:var(--cartao2)}
+.badge{display:inline-block;font-family:var(--titulo);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:2px 9px}
+.badge.V{background:rgba(61,220,132,.14);color:var(--verde)}.badge.D{background:rgba(255,92,92,.14);color:var(--vermelho)}
+.badge.E{background:rgba(255,176,32,.14);color:var(--ambar)}
+.contra{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px;padding:6px 4px 14px}
+.contra div{display:flex;justify-content:space-between;gap:8px;background:#0f1218;padding:7px 10px;font-size:13px}
+.contra .V{color:var(--verde)}.contra .D{color:var(--vermelho)}.contra .E{color:var(--ambar)}
+.contra .real{outline:1px solid var(--laranja)}
+.mbar{display:inline-block;vertical-align:middle;width:80px;height:8px;background:#0f1218;overflow:hidden;margin-right:8px}
+.mbar span{display:block;height:100%;background:var(--serie)}
 /* abas internas */
 .aba{display:contents}
 .abas{display:none}
-.com-abas .abas{display:flex;position:sticky;top:0;z-index:5;gap:6px;overflow-x:auto;padding:10px 2px;margin:-10px 0 -6px;
-  background:#0e1116;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.com-abas .abas{display:flex;position:sticky;top:0;z-index:5;gap:22px;overflow-x:auto;padding:12px 2px 0;margin:-8px 0 -4px;
+  background:var(--fundo);border-bottom:1px solid var(--linha);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .abas::-webkit-scrollbar{display:none}
-.abas button{flex:0 0 auto;font:inherit;font-size:14px;color:#adbac7;background:#161b22;border:1px solid #262d36;
-  border-radius:999px;padding:7px 14px;cursor:pointer}
-.abas button[aria-selected=true]{background:#f5a524;color:#0e1116;border-color:#f5a524;font-weight:700}
+.abas button{flex:0 0 auto;font-family:var(--titulo);font-weight:500;font-size:15px;text-transform:uppercase;letter-spacing:.6px;
+  color:var(--sec);background:none;border:0;padding:0 0 9px;cursor:pointer;border-bottom:3px solid transparent}
+.abas button:hover{color:var(--texto)}
+.abas button[aria-selected=true]{color:#fff;border-bottom-color:var(--laranja)}
 .com-abas .aba:not(.ativa){display:none}
 .com-abas .grid2:not(:has(.aba.ativa)){display:none}
 .cabeca-semana{display:none}
-.com-abas .cabeca-semana{display:block;padding:0 2px}
+.com-abas .cabeca-semana{display:block}
 .com-abas .titulo-semana{display:none}
+.cabeca-semana,.titulo-semana{position:relative}
+.kicker{font-family:var(--titulo);font-weight:500;color:var(--laranja);letter-spacing:2.5px;font-size:13px;text-transform:uppercase;margin-bottom:6px}
+.cabeca-semana{padding:22px 18px 18px;border-radius:6px;
+  background:repeating-linear-gradient(135deg,#11141b 0 14px,#0e1117 14px 28px);border:1px solid var(--linha)}
+.cabeca-semana h1{font-size:56px}
 /* ranking por categoria */
-table.rkcat td.rk{padding:5px 2px;border-top:2px solid #161b22;line-height:1.15}
-table.rkcat td.rk b{display:block;font-size:13px}
-table.rkcat td.rk small{display:block;font-size:10px;color:#adbac7}
+table.rkcat td.rk{padding:5px 2px;border-top:2px solid var(--cartao);line-height:1.15}
+table.rkcat td.rk b{display:block;font-family:var(--titulo);font-weight:600;font-size:14px}
+table.rkcat td.rk small{display:block;font-size:10px;color:#d9dee8}
 table.rkcat td.nome{white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
-/* navegação do site */
-.topo{max-width:760px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.topo .marca{font-weight:800;margin-right:auto;font-size:16px;color:#e9edf2;text-decoration:none;white-space:nowrap}
-.topo .itens{display:flex;flex-wrap:wrap;gap:6px}
-.topo a.item{color:#adbac7;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;background:#161b22;border:1px solid #262d36}
-.topo a.item:hover,.topo a.item.ativo{color:#0e1116;background:#f5a524;border-color:#f5a524}
-a{color:#58a6ff}
-.semnav{display:flex;justify-content:space-between;font-size:14px}
+/* topo do site: faixa laranja */
+.topo{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;
+  padding:16px max(16px,calc((100% - 728px)/2));background:linear-gradient(90deg,var(--laranja),var(--rosa))}
+.topo .marca{font-family:var(--titulo);font-weight:700;font-size:21px;text-transform:uppercase;letter-spacing:.5px;
+  margin-right:auto;color:#fff;text-decoration:none;white-space:nowrap}
+.topo .itens{display:flex;flex-wrap:wrap;gap:18px}
+.topo a.item{font-family:var(--titulo);font-weight:500;font-size:15px;text-transform:uppercase;letter-spacing:.6px;
+  color:rgba(255,255,255,.78);text-decoration:none;padding-bottom:3px;border-bottom:2px solid transparent}
+.topo a.item:hover{color:#fff}
+.topo a.item.ativo{color:#fff;border-bottom-color:#fff}
+.semnav{max-width:760px;margin:0 auto;padding:12px 16px 0;display:flex;justify-content:space-between;
+  font-family:var(--titulo);text-transform:uppercase;letter-spacing:.5px;font-size:14px}
+.semnav a{color:var(--sec);text-decoration:none}.semnav a:hover{color:var(--laranja)}
 /* prévia */
-.prev{padding:14px 0;border-top:1px solid #262d36}
+.prev{padding:14px 0;border-top:1px solid var(--linha)}
 .prev:first-of-type{border-top:0;padding-top:0}
-.prev .info{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;font-size:12px;color:#8b949e;margin-top:4px}
+.prev .info{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;font-size:12px;color:var(--sec);margin-top:6px}
 .prev .info span:last-child{text-align:right}
-.fav{font-size:13px;color:#adbac7;margin-top:8px}
-.cat.fa{background:#12263b;color:#79c0ff}.cat.fb{background:#2b1f33;color:#d2a8ff}
+.fav{font-size:13px;color:#b4bccb;margin-top:8px}
+.fav b{color:var(--texto)}
+.cat.fa{background:rgba(255,90,31,.22);color:#ffb08f}.cat.fa b{color:#ffb08f}
+.cat.fb{background:rgba(74,123,208,.25);color:#a9c4f2}.cat.fb b{color:#a9c4f2}
+.destaque-semana{background:linear-gradient(90deg,rgba(255,90,31,.18),rgba(255,45,85,.10));border-left:3px solid var(--laranja);
+  padding:12px 14px;margin-bottom:12px}
 /* gráficos */
-:root{--serie:#338ced;--grade:#262d36}
-.barra{display:grid;grid-template-columns:120px 1fr 64px;gap:10px;align-items:center;padding:5px 0;font-size:13px}
-.barra .trilho{height:10px;background:#0e1116;border-radius:4px;overflow:hidden}
-.barra .enche{height:100%;background:var(--serie);border-radius:0 4px 4px 0}
-.barra .v{text-align:right;font-variant-numeric:tabular-nums}
+.barra{display:grid;grid-template-columns:130px 1fr 64px;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.barra .trilho{height:10px;background:#0f1218;overflow:hidden}
+.barra .enche{height:100%;background:var(--serie)}
+.barra .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 svg.spark{display:block}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:12px;background:#0e1116;border:1px solid #262d36;border-radius:999px;padding:3px 10px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.chip{font-size:12px;background:#0f1218;border:1px solid var(--linha);padding:4px 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .tabela-rolagem{overflow-x:auto}
 .mini{font-size:12px}
 @media (max-width:560px){
-  .topo{flex-direction:column;align-items:stretch;gap:8px}
-  .topo .itens{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;min-width:0;max-width:100%}
+  main{padding:14px 12px 0;gap:14px}
+  .cartao{padding:16px}
+  h1{font-size:36px}
+  .cabeca-semana h1{font-size:46px}
+  .topo{flex-direction:column;align-items:stretch;gap:10px;padding:14px 16px}
+  .topo .itens{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;min-width:0;max-width:100%;gap:16px}
   .topo .itens::-webkit-scrollbar{display:none}
-  .topo a.item{flex:0 0 auto}
-  .semnav{flex-direction:row}
+  .topo a.item{flex:0 0 auto;font-size:14px}
   .grid2{grid-template-columns:1fr}
-  .barra{grid-template-columns:96px 1fr 52px}
+  .barra{grid-template-columns:100px 1fr 52px}
   .sorte summary,.sorte .cab{grid-template-columns:1fr 70px 96px 18px}
   .sorte .gp{display:none}
   .cat{font-size:10px}
-  .time{white-space:normal;overflow:visible}
+  .time{white-space:normal;overflow:visible;font-size:15px}
+  .placar .num{font-size:26px}
+  table{font-size:13px}
+  th,td{padding:7px 4px}
 }
 
-.alterna{display:inline-flex;background:#0e1116;border:1px solid #262d36;border-radius:999px;padding:3px;gap:2px;margin:0 0 14px}
-.alterna button{font:inherit;font-size:13px;color:#adbac7;background:none;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
-.alterna button[aria-pressed=true]{background:#f5a524;color:#0e1116;font-weight:700}
+.alterna{display:inline-flex;background:#0f1218;border:1px solid #222836;padding:3px;gap:2px;margin:0 0 14px}
+.alterna button{font-family:'Oswald',sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:#9aa3b2;background:none;border:0;padding:6px 14px;cursor:pointer}
+.alterna button[aria-pressed=true]{background:#ff5a1f;color:#fff;font-weight:600}
 body[data-modelo=mat] .mod-sim{display:none}
 body:not([data-modelo=mat]) .mod-mat{display:none}
-.mbar{display:inline-block;vertical-align:middle;width:90px;height:8px;background:#0e1116;border-radius:4px;overflow:hidden;margin-right:8px}
-.mbar span{display:block;height:100%;background:var(--serie);border-radius:0 4px 4px 0}
-.st{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
-.st.ok{background:#123821;color:#7ee787}.st.fora{background:#3b1d1d;color:#ffa198}
+.mbar{display:inline-block;vertical-align:middle;width:90px;height:8px;background:#0f1218;overflow:hidden;margin-right:8px}
+.mbar span{display:block;height:100%;background:var(--serie)}
+.st{font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:2px 7px;white-space:nowrap}
+.st.ok{background:rgba(61,220,132,.14);color:#3ddc84}.st.fora{background:rgba(255,92,92,.14);color:#ff5c5c}
 @media (max-width:560px){.mbar{width:36px;margin-right:4px}}
-</style></head><body><nav class='topo'><a class='marca' href='index.html'>🏀 Liga Fantasy</a><div class='itens'><a class='item' href='index.html'>Semana</a><a class='item ativo' href='previa.html'>Prévia</a><a class='item' href='temporada.html'>Temporada</a><a class='item' href='times.html'>Times</a><a class='item' href='troca.html'>Troca</a><a class='item' href='semanas.html'>Arquivo</a></div></nav><main><section class='cartao' id='previa'><h2>🔮 Prévia da semana 8</h2><p class='sub' style='margin:-8px 0 14px'>14/12 a 20/12 · 7 dias</p><div class='prev' style='background:#2d2a1a;border-radius:12px;padding:12px 14px;margin-bottom:10px'><b>🔥 Confronto da semana: Floripa Raccoons x Passa Vinte Ghosts</b><p class='fav'>projeção equilibradíssima · vizinhos na tabela (4º x 3º)</p></div><div class='prev'><div class='linha'><span class='time venc'>Al-Guto</span><span class='placar'><span class='num'>6<span class='x'>×</span>3</span></span><span class='time dir '>Magic Ganso</span></div><div class='cats'><div class='cat fa'><b>FG%</b>▲</div><div class='cat fa ap'><b>FT%</b>▲</div><div class='cat fb'><b>3PTM</b>▼</div><div class='cat fb'><b>PTS</b>▼</div><div class='cat fa'><b>REB</b>▲</div><div class='cat fa'><b>AST</b>▲</div><div class='cat fa'><b>ST</b>▲</div><div class='cat fb'><b>BLK</b>▼</div><div class='cat fa'><b>TO</b>▲</div></div><p class='fav'>Favorito: <b>Al-Guto</b> · em disputa: FT%</p></div><div class='prev'><div class='linha'><span class='time venc'>Avaí Futebol e Basquete</span><span class='placar'><span class='num'>5<span class='x'>×</span>4</span></span><span class='time dir '>Edu&#x27;s Ball</span></div><div class='cats'><div class='cat fa ap'><b>FG%</b>▲</div><div class='cat fb'><b>FT%</b>▼</div><div class='cat fb ap'><b>3PTM</b>▼</div><div class='cat fa ap'><b>PTS</b>▲</div><div class='cat fa'><b>REB</b>▲</div><div class='cat fa'><b>AST</b>▲</div><div class='cat fb'><b>ST</b>▼</div><div class='cat fa'><b>BLK</b>▲</div><div class='cat fb'><b>TO</b>▼</div></div><p class='fav'>Favorito: <b>Avaí Futebol e Basquete</b> · em disputa: FG%, 3PTM, PTS</p></div><div class='prev'><div class='linha'><span class='time venc'>Beziktas</span><span class='placar'><span class='num'>6<span class='x'>×</span>3</span></span><span class='time dir '>Pivôs de Houston</span></div><div class='cats'><div class='cat fa ap'><b>FG%</b>▲</div><div class='cat fb'><b>FT%</b>▼</div><div class='cat fa'><b>3PTM</b>▲</div><div class='cat fa'><b>PTS</b>▲</div><div class='cat fb'><b>REB</b>▼</div><div class='cat fa'><b>AST</b>▲</div><div class='cat fa ap'><b>ST</b>▲</div><div class='cat fb'><b>BLK</b>▼</div><div class='cat fa ap'><b>TO</b>▲</div></div><p class='fav'>Favorito: <b>Beziktas</b> · em disputa: FG%, ST, TO</p></div><div class='prev'><div class='linha'><span class='time venc'>Floripa Raccoons</span><span class='placar'><span class='num'>5<span class='x'>×</span>4</span></span><span class='time dir '>Passa Vinte Ghosts</span></div><div class='cats'><div class='cat fa'><b>FG%</b>▲</div><div class='cat fb'><b>FT%</b>▼</div><div class='cat fb'><b>3PTM</b>▼</div><div class='cat fa'><b>PTS</b>▲</div><div class='cat fa ap'><b>REB</b>▲</div><div class='cat fb'><b>AST</b>▼</div><div class='cat fb'><b>ST</b>▼</div><div class='cat fa'><b>BLK</b>▲</div><div class='cat fa'><b>TO</b>▲</div></div><p class='fav'>Favorito: <b>Floripa Raccoons</b> · em disputa: REB</p></div><div class='prev'><div class='linha'><span class='time '>Hard Hat Dodos</span><span class='placar'><span class='num'>4<span class='x'>×</span>5</span></span><span class='time dir venc'>Lukas Gordic</span></div><div class='cats'><div class='cat fa'><b>FG%</b>▲</div><div class='cat fb'><b>FT%</b>▼</div><div class='cat fb'><b>3PTM</b>▼</div><div class='cat fb'><b>PTS</b>▼</div><div class='cat fb ap'><b>REB</b>▼</div><div class='cat fb'><b>AST</b>▼</div><div class='cat fa'><b>ST</b>▲</div><div class='cat fa ap'><b>BLK</b>▲</div><div class='cat fa'><b>TO</b>▲</div></div><p class='fav'>Favorito: <b>Lukas Gordic</b> · em disputa: REB, BLK</p></div><div class='prev'><div class='linha'><span class='time venc'>Londrina Sharks</span><span class='placar'><span class='num'>7<span class='x'>×</span>2</span></span><span class='time dir '>Palhocity</span></div><div class='cats'><div class='cat fa'><b>FG%</b>▲</div><div class='cat fb'><b>FT%</b>▼</div><div class='cat fb'><b>3PTM</b>▼</div><div class='cat fa ap'><b>PTS</b>▲</div><div class='cat fa'><b>REB</b>▲</div><div class='cat fa'><b>AST</b>▲</div><div class='cat fa'><b>ST</b>▲</div><div class='cat fa'><b>BLK</b>▲</div><div class='cat fa ap'><b>TO</b>▲</div></div><p class='fav'>Favorito: <b>Londrina Sharks</b> · em disputa: PTS, TO</p></div><p class='legenda'>Projeção pelas médias da temporada (mais peso nas semanas recentes) ajustadas pelo número de jogos de cada time no calendário da NBA. ▲ = vantagem do time da esquerda · ▼ = da direita · contorno amarelo = categoria em disputa.</p></section></main></body></html>
+</style></head><body><nav class='topo'><a class='marca' href='index.html'>🏀 Liga Fantasy</a><div class='itens'><a class='item' href='index.html'>Semana</a><a class='item ativo' href='previa.html'>Prévia</a><a class='item' href='temporada.html'>Temporada</a><a class='item' href='times.html'>Times</a><a class='item' href='troca.html'>Troca</a><a class='item' href='semanas.html'>Arquivo</a></div></nav><main><section class='cartao' id='previa'><h2>🔮 Prévia da semana 8</h2><p class='sub' style='margin:-8px 0 14px'>14/12 a 20/12 · 7 dias</p><div class='destaque-semana'><b>🔥 Confronto da semana: Floripa Raccoons x Passa Vinte Ghosts</b><p class='fav'>projeção equilibradíssima · vizinhos na tabela (4º x 3º)</p></div><div class='prev'><div class='linha'><span class='time venc'>Al-Guto</span><span class='placar'><span class='num'>6<span class='x'>×</span>3</span></span><span class='time dir '>Magic Ganso</span></div><div class='cats'><div class='cat fa'><b>FG%</b>▲</div><div class='cat fa ap'><b>FT%</b>▲</div><div class='cat fb'><b>3PTM</b>▼</div><div class='cat fb'><b>PTS</b>▼</div><div class='cat fa'><b>REB</b>▲</div><div class='cat fa'><b>AST</b>▲</div><div class='cat fa'><b>ST</b>▲</div><div class='cat fb'><b>BLK</b>▼</div><div class='cat fa'><b>TO</b>▲</div></div><p class='fav'>Favorito: <b>Al-Guto</b> · em disputa: FT%</p></div><div class='prev'><div class='linha'><span class='time venc'>Avaí Futebol e Basquete</span><span class='placar'><span class='num'>5<span class='x'>×</span>4</span></span><span class='time dir '>Edu&#x27;s Ball</span></div><div class='cats'><div class='cat fa ap'><b>FG%</b>▲</div><div class='cat fb'><b>FT%</b>▼</div><div class='cat fb ap'><b>3PTM</b>▼</div><div class='cat fa ap'><b>PTS</b>▲</div><div class='cat fa'><b>REB</b>▲</div><div class='cat fa'><b>AST</b>▲</div><div class='cat fb'><b>ST</b>▼</div><div class='cat fa'><b>BLK</b>▲</div><div class='cat fb'><b>TO</b>▼</div></div><p class='fav'>Favorito: <b>Avaí Futebol e Basquete</b> · em disputa: FG%, 3PTM, PTS</p></div><div class='prev'><div class='linha'><span class='time venc'>Beziktas</span><span class='placar'><span class='num'>6<span class='x'>×</span>3</span></span><span class='time dir '>Pivôs de Houston</span></div><div class='cats'><div class='cat fa ap'><b>FG%</b>▲</div><div class='cat fb'><b>FT%</b>▼</div><div class='cat fa'><b>3PTM</b>▲</div><div class='cat fa'><b>PTS</b>▲</div><div class='cat fb'><b>REB</b>▼</div><div class='cat fa'><b>AST</b>▲</div><div class='cat fa ap'><b>ST</b>▲</div><div class='cat fb'><b>BLK</b>▼</div><div class='cat fa ap'><b>TO</b>▲</div></div><p class='fav'>Favorito: <b>Beziktas</b> · em disputa: FG%, ST, TO</p></div><div class='prev'><div class='linha'><span class='time venc'>Floripa Raccoons</span><span class='placar'><span class='num'>5<span class='x'>×</span>4</span></span><span class='time dir '>Passa Vinte Ghosts</span></div><div class='cats'><div class='cat fa'><b>FG%</b>▲</div><div class='cat fb'><b>FT%</b>▼</div><div class='cat fb'><b>3PTM</b>▼</div><div class='cat fa'><b>PTS</b>▲</div><div class='cat fa ap'><b>REB</b>▲</div><div class='cat fb'><b>AST</b>▼</div><div class='cat fb'><b>ST</b>▼</div><div class='cat fa'><b>BLK</b>▲</div><div class='cat fa'><b>TO</b>▲</div></div><p class='fav'>Favorito: <b>Floripa Raccoons</b> · em disputa: REB</p></div><div class='prev'><div class='linha'><span class='time '>Hard Hat Dodos</span><span class='placar'><span class='num'>4<span class='x'>×</span>5</span></span><span class='time dir venc'>Lukas Gordic</span></div><div class='cats'><div class='cat fa'><b>FG%</b>▲</div><div class='cat fb'><b>FT%</b>▼</div><div class='cat fb'><b>3PTM</b>▼</div><div class='cat fb'><b>PTS</b>▼</div><div class='cat fb ap'><b>REB</b>▼</div><div class='cat fb'><b>AST</b>▼</div><div class='cat fa'><b>ST</b>▲</div><div class='cat fa ap'><b>BLK</b>▲</div><div class='cat fa'><b>TO</b>▲</div></div><p class='fav'>Favorito: <b>Lukas Gordic</b> · em disputa: REB, BLK</p></div><div class='prev'><div class='linha'><span class='time venc'>Londrina Sharks</span><span class='placar'><span class='num'>7<span class='x'>×</span>2</span></span><span class='time dir '>Palhocity</span></div><div class='cats'><div class='cat fa'><b>FG%</b>▲</div><div class='cat fb'><b>FT%</b>▼</div><div class='cat fb'><b>3PTM</b>▼</div><div class='cat fa ap'><b>PTS</b>▲</div><div class='cat fa'><b>REB</b>▲</div><div class='cat fa'><b>AST</b>▲</div><div class='cat fa'><b>ST</b>▲</div><div class='cat fa'><b>BLK</b>▲</div><div class='cat fa ap'><b>TO</b>▲</div></div><p class='fav'>Favorito: <b>Londrina Sharks</b> · em disputa: PTS, TO</p></div><p class='legenda'>Projeção pelas médias da temporada (mais peso nas semanas recentes) ajustadas pelo número de jogos de cada time no calendário da NBA. ▲ = vantagem do time da esquerda · ▼ = da direita · contorno amarelo = categoria em disputa.</p></section></main></body></html>
